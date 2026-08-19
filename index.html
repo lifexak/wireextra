@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Wire Extra — Канатная проволока от производителя</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f6f9;
+            color: #1e2a3a;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            display: inline-block;
+            background: #c9a84c;
+            color: #1e2a3a;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(201, 168, 76, 0.35);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary:hover {
+            background: #b8953a;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(201, 168, 76, 0.45);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: #c9a84c;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 12px 36px;
+            border: 2px solid #c9a84c;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: #c9a84c;
+            color: #1e2a3a;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: #ffffff;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #1e2a3a;
+        }
+
+        .logo span {
+            color: #c9a84c;
+        }
+
+        .nav a {
+            margin-left: 32px;
+            color: #2d3748;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav a:hover {
+            color: #c9a84c;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #c9a84c;
+            transition: width 0.25s;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav .btn-primary {
+            margin-left: 32px;
+            padding: 10px 28px;
+            font-size: 0.9rem;
+            box-shadow: none;
+        }
+
+        .nav .btn-primary::after {
+            display: none;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(145deg, #eef1f5 0%, #ffffff 100%);
+            padding: 100px 0 80px;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1 1 500px;
+        }
+
+        .hero-content .tag {
+            display: inline-block;
+            background: #c9a84c;
+            color: #1e2a3a;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 4px 16px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            color: #1e2a3a;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #c9a84c;
+            position: relative;
+        }
+
+        .hero-content h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(201, 168, 76, 0.25);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #475569;
+            max-width: 520px;
+            margin-bottom: 36px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1 1 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            color: #1e2a3a;
+        }
+
+        .section-title span {
+            color: #c9a84c;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.1rem;
+            max-width: 640px;
+            margin: 0 auto 56px;
+        }
+
+        /* ===== REASONS ===== */
+        .reasons {
+            padding: 90px 0;
+            background: #ffffff;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .reason-card {
+            background: #f4f6f9;
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: transform 0.25s, box-shadow 0.25s;
+            border: 1px solid transparent;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+            border-color: #c9a84c;
+        }
+
+        .reason-card .icon {
+            font-size: 2.4rem;
+            color: #c9a84c;
+            margin-bottom: 16px;
+        }
+
+        .reason-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1e2a3a;
+        }
+
+        .reason-card p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            padding: 90px 0;
+            background: #ffffff;
+        }
+
+        .about .container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1 1 500px;
+        }
+
+        .about-text h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: #1e2a3a;
+        }
+
+        .about-text h2 span {
+            color: #c9a84c;
+        }
+
+        .about-text p {
+            color: #334155;
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+        }
+
+        .about-list {
+            list-style: none;
+            margin-top: 24px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .about-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 1rem;
+            color: #1e2a3a;
+        }
+
+        .about-list li i {
+            color: #c9a84c;
+            font-size: 1.2rem;
+            margin-top: 2px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .about-image {
+            flex: 1 1 400px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e9edf2;
+        }
+
+        /* ===== PRODUCTS ===== */
+        .products {
+            padding: 90px 0;
+            background: #f4f6f9;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 36px 32px;
+            margin-bottom: 44px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eef1f5;
+            transition: box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
+        }
+
+        .product-card h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #1e2a3a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .product-card h3 i {
+            color: #c9a84c;
+            font-size: 1.3rem;
+        }
+
+        .product-card .specs {
+            color: #475569;
+            font-size: 0.98rem;
+            margin: 12px 0 20px;
+            padding: 12px 18px;
+            background: #f8fafc;
+            border-radius: 14px;
+            border-left: 4px solid #c9a84c;
+            line-height: 1.7;
+        }
+
+        .product-card .specs strong {
+            color: #1e2a3a;
+            font-weight: 700;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #c9a84c;
+            color: #1e2a3a;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 14px;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 16px 0 8px;
+            border-radius: 18px;
+            border: 1px solid #e9edf2;
+            background: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            min-width: 640px;
+        }
+
+        table thead {
+            background: #1e2a3a;
+            color: #ffffff;
+        }
+
+        table th {
+            font-weight: 600;
+            padding: 14px 18px;
+            text-align: center;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #eef1f5;
+            text-align: center;
+            color: #1e2a3a;
+        }
+
+        table tbody tr:nth-child(even) {
+            background: #f9fafc;
+        }
+
+        table tbody tr:hover {
+            background: #f1f4f8;
+            transition: background 0.15s;
+        }
+
+        table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-note {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        /* ===== FAQ ===== */
+        .faq {
+            padding: 90px 0;
+            background: #ffffff;
+        }
+
+        .faq-list {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background: #f4f6f9;
+            border-radius: 20px;
+            padding: 24px 32px;
+            border-left: 4px solid #c9a84c;
+            transition: background 0.2s;
+        }
+
+        .faq-item:hover {
+            background: #eef1f5;
+        }
+
+        .faq-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #1e2a3a;
+        }
+
+        .faq-item p {
+            color: #475569;
+            margin: 0;
+        }
+
+        /* ===== CONTACTS ===== */
+        .contacts {
+            padding: 90px 0;
+            background: #ffffff;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .contact-item {
+            background: #f4f6f9;
+            padding: 32px 24px;
+            border-radius: 24px;
+            text-align: center;
+            transition: transform 0.25s, box-shadow 0.25s;
+            border: 1px solid transparent;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+            border-color: #c9a84c;
+        }
+
+        .contact-item .icon {
+            font-size: 2.2rem;
+            color: #c9a84c;
+            margin-bottom: 12px;
+        }
+
+        .contact-item h4 {
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #1e2a3a;
+        }
+
+        .contact-item p {
+            color: #475569;
+        }
+
+        .contact-item a {
+            color: #1e2a3a;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .contact-item a:hover {
+            color: #c9a84c;
+        }
+
+        /* ===== FORMS ===== */
+        .form-section {
+            padding: 90px 0;
+            background: #f4f6f9;
+        }
+
+        .form-wrapper {
+            max-width: 640px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 48px 40px;
+            border-radius: 28px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eef1f5;
+        }
+
+        .form-wrapper h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1e2a3a;
+            text-align: center;
+        }
+
+        .form-wrapper p {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #1e2a3a;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e9edf2;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.25s;
+            background: #fafbfc;
+            color: #1e2a3a;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #c9a84c;
+            background: #ffffff;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-wrapper .btn-primary {
+            width: 100%;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            padding: 80px 0;
+            background: #1e2a3a;
+            color: #fff;
+            text-align: center;
+            border-top: 4px solid #c9a84c;
+        }
+
+        .cta h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 540px;
+            margin: 0 auto 32px;
+        }
+
+        .cta .btn-primary {
+            background: #c9a84c;
+            color: #1e2a3a;
+            box-shadow: 0 8px 28px rgba(201, 168, 76, 0.35);
+        }
+
+        .cta .btn-primary:hover {
+            background: #b8953a;
+            box-shadow: 0 12px 36px rgba(201, 168, 76, 0.5);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #15212e;
+            padding: 32px 0;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            border-top: 1px solid #2a3a4a;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer a:hover {
+            color: #c9a84c;
+        }
+
+        .footer .socials a {
+            margin-left: 20px;
+            font-size: 1.2rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.6rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .about-text h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px 16px;
+            }
+            .nav a {
+                margin-left: 0;
+                font-size: 0.9rem;
+            }
+            .nav .btn-primary {
+                margin-left: 0;
+                padding: 8px 20px;
+                font-size: 0.8rem;
+            }
+            .hero {
+                padding: 60px 0;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .about .container {
+                flex-direction: column;
+            }
+            .product-card {
+                padding: 24px 18px;
+            }
+            .product-card h3 {
+                font-size: 1.3rem;
+                flex-wrap: wrap;
+            }
+            table {
+                font-size: 0.8rem;
+                min-width: 480px;
+            }
+            table th, table td {
+                padding: 10px 12px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .form-wrapper {
+                padding: 32px 20px;
+            }
+            .cta h2 {
+                font-size: 2rem;
+            }
+            .footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer .socials a {
+                margin: 0 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-outline {
+                width: 100%;
+                text-align: center;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .about-text h2 {
+                font-size: 1.6rem;
+            }
+            .product-card h3 {
+                font-size: 1.1rem;
+            }
+            .product-card .specs {
+                font-size: 0.9rem;
+                padding: 10px 14px;
+            }
+            table {
+                font-size: 0.7rem;
+                min-width: 360px;
+            }
+            table th, table td {
+                padding: 6px 8px;
+            }
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="container">
+        <div class="logo">Wire<span>Extra</span></div>
+        <nav class="nav">
+            <a href="#about">О нас</a>
+            <a href="#products">Продукция</a>
+            <a href="#contacts">Контакты</a>
+            <a href="#form" class="btn-primary">Оставить заявку</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="tag">Прямые поставки из КНР</div>
+            <h1>Канатная проволока <br/><span>премиум‑класса</span></h1>
+            <p>Высокопрочные материалы для ответственных задач. Работаем напрямую с заводами, гарантируем стабильное качество и гибкие условия.</p>
+            <div class="hero-buttons">
+                <a href="#form" class="btn-primary">Получить предложение</a>
+                <a href="#products" class="btn-outline">Смотреть каталог</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='320' viewBox='0 0 400 320'%3E%3Crect width='400' height='320' fill='%23eef1f5' rx='24'/%3E%3Ccircle cx='200' cy='160' r='80' fill='%23c9a84c' opacity='0.10'/%3E%3Ccircle cx='140' cy='120' r='30' fill='%231e2a3a' opacity='0.06'/%3E%3Ccircle cx='280' cy='200' r='40' fill='%231e2a3a' opacity='0.06'/%3E%3Ctext x='200' y='170' font-family='Inter, sans-serif' font-size='20' fill='%23475569' text-anchor='middle' font-weight='600'%3EКанатная проволока%3C/text%3E%3Ctext x='200' y='200' font-family='Inter, sans-serif' font-size='14' fill='%2364748b' text-anchor='middle'%3Eвысокое качество %26 надёжность%3C/text%3E%3C/svg%3E"
+                 alt="Канатная проволока премиум-класса" />
+        </div>
+    </div>
+</section>
+
+<!-- ===== 5 ПРИЧИН ===== -->
+<section class="reasons" id="reasons">
+    <div class="container">
+        <h2 class="section-title">5 причин приобрести канатную проволоку <span>у нас</span></h2>
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <div class="icon"><i class="fas fa-tag"></i></div>
+                <h3>Лучшая цена</h3>
+                <p>Которая Вас удивит</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon"><i class="fas fa-boxes"></i></div>
+                <h3>Большой ассортимент</h3>
+                <p>Все типоразмеры и марки стали</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon"><i class="fas fa-user-check"></i></div>
+                <h3>Индивидуальный подход</h3>
+                <p>Подберём решение под ваши задачи</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon"><i class="fas fa-percent"></i></div>
+                <h3>Скидка от объёма</h3>
+                <p>Чем больше партия — тем выгоднее</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon"><i class="fas fa-handshake"></i></div>
+                <h3>Специальная цена постоянным клиентам</h3>
+                <p>Персональные условия и бонусы</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-text">
+            <h2>О компании <span>Wire Extra</span></h2>
+            <p><strong>Wire Extra</strong> — Ваш официальный партнёр в Российской Федерации по поставкам металлопроката от ведущих китайских производителей. Наша компания специализируется на поставках высококачественной стальной проволоки и канатной продукции для ключевых отраслей промышленности.</p>
+            <p>Мы работаем напрямую с проверенными заводами-изготовителями, что гарантирует нашим клиентам оптимальные цены и стабильность поставок.</p>
+            <ul class="about-list">
+                <li><i class="fas fa-check-circle"></i> <strong>Прямые контракты с производителями</strong> — исключаем посредников, вы получаете продукцию с завода без дополнительных наценок.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Контроль качества на всех этапах</strong> — вся продукция соответствует международным стандартам (ISO, ASTM, EN) и имеет необходимые сертификаты.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Гибкие логистические решения</strong> — отработанные схемы доставки в любые регионы РФ с соблюдением сроков.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Техническая поддержка 24/7</strong> — помогаем подобрать материалы под ваши задачи и обеспечиваем консультации на всех этапах сотрудничества.</li>
+            </ul>
+        </div>
+        <div class="about-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='280' viewBox='0 0 400 280'%3E%3Crect width='400' height='280' fill='%23eef1f5' rx='24'/%3E%3Crect x='60' y='60' width='280' height='160' fill='%23c9a84c' opacity='0.08' rx='16'/%3E%3Ctext x='200' y='150' font-family='Inter, sans-serif' font-size='18' fill='%23475569' text-anchor='middle' font-weight='600'%3EЗавод-производитель%3C/text%3E%3Ctext x='200' y='180' font-family='Inter, sans-serif' font-size='14' fill='%2364748b' text-anchor='middle'%3E(сертифицированное производство)%3C/text%3E%3C/svg%3E"
+                 alt="Завод-производитель" />
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="products" id="products">
+    <div class="container">
+        <h2 class="section-title">Наша <span>продукция</span></h2>
+        <p class="section-sub">Стальная прочность. Технологичное преимущество.</p>
+
+        <!-- 1. Оцинкованная / Фосфатированная / Латунированная стальная проволока -->
+        <div class="product-card">
+            <h3><i class="fas fa-circle"></i> Оцинкованная / Фосфатированная / Латунированная стальная проволока</h3>
+            <div class="specs">
+                <strong>Диаметр:</strong> 0.3 – 3.0 мм &nbsp;|&nbsp; <strong>Предел прочности при растяжении:</strong> 1200 – 2300 МПа &nbsp;|&nbsp; <strong>Упаковка:</strong> Барабан, Бухта, Z2<br/>
+                <strong>Характеристики:</strong> Высокий модуль упругости и предел прочности при растяжении, хорошая прямолинейность, узкий допуск и равномерное покрытие без отслаивания цинка/латуни.
+            </div>
+        </div>
+
+        <!-- 2. Оцинкованный стальной трос -->
+        <div class="product-card">
+            <h3><i class="fas fa-circle"></i> Оцинкованный стальной трос / Фосфатированный стальной трос / Латунированный стальной трос</h3>
+            <div class="specs">
+                <strong>Диаметр троса:</strong> 1.0 – 4.8 мм &nbsp;|&nbsp; <strong>Конструкция:</strong> 1x3, 1x7, 1x19 &nbsp;|&nbsp; <strong>Предел прочности при растяжении:</strong> 1200 – 2300 МПа &nbsp;|&nbsp; <strong>Упаковка:</strong> Барабан, Бухта, Z2
+            </div>
+        </div>
+
+        <!-- 3. Высокоуглеродистая оцинкованная стальная проволока (Гальфан) -->
+        <div class="product-card">
+            <h3><i class="fas fa-circle"></i> Высокоуглеродистая оцинкованная стальная проволока — Проволока «Гальфан»</h3>
+            <div class="specs">
+                <strong>Диаметр проволоки:</strong> 1.2 – 5.0 мм &nbsp;|&nbsp; <strong>Предел прочности при растяжении:</strong> 1300 – 1960 МПа &nbsp;|&nbsp; <strong>Масса цинкового покрытия:</strong> 210 – 900 г/м²<br/>
+                <strong>Тип покрытия:</strong> Zinc / Zn-5% Al / Zn-10% Al &nbsp;|&nbsp; <strong>Упаковка:</strong> Барабан, Бухта, Z2, Z3<br/>
+                <strong>Соответствие стандартам:</strong> ASTM B498, BS EN 50189, IEC 60888, ASTM B606, BS 4565, KS D 7063, ASTM B802<br/>
+                <strong>Применение:</strong> Сердечник для провода ACSR, оптический кабель, электрифицированные ограждения, сельское хозяйство, оттяжки, растяжки для опор ЛЭП и мачт, заземление, грозозащитный трос, несущий трос, стальная проволока для автомобильной и транспортной промышленности, Guy Grip.
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Диаметр (мм)</th>
+                            <th colspan="2">Допуск размера (мм)</th>
+                            <th colspan="2">Предел прочности при растяжении, мин. (МПа)</th>
+                            <th colspan="2">Напряжение при удлинении 1%, мин. (МПа)</th>
+                            <th colspan="2">Отн. удлинение на базе 250 мм, мин. (%)</th>
+                            <th colspan="2">Масса цинкового покрытия, мин. (г/м²)</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+                            <th>Плюс</th><th>Минус</th>
+                            <th>Класс A</th><th>Класс C</th>
+                            <th>Класс A</th><th>Класс C</th>
+                            <th>Класс A</th><th>Класс C</th>
+                            <th>Класс A</th><th>Класс C</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1.27 – 1.52</td><td>0.038</td><td>0.025</td><td>1450</td><td>1310</td><td>1310</td><td>1170</td><td>3.0</td><td>3.0</td><td>183</td><td>549</td></tr>
+                        <tr><td>1.53 – 1.90</td><td>0.038</td><td>0.025</td><td>1450</td><td>1310</td><td>1310</td><td>1170</td><td>3.0</td><td>3.0</td><td>198</td><td>594</td></tr>
+                        <tr><td>1.91 – 2.28</td><td>0.051</td><td>0.051</td><td>1450</td><td>1310</td><td>1310</td><td>1170</td><td>3.0</td><td>3.0</td><td>214</td><td>642</td></tr>
+                        <tr><td>2.29 – 2.64</td><td>0.051</td><td>0.051</td><td>1410</td><td>1280</td><td>1280</td><td>1140</td><td>3.5</td><td>3.0</td><td>229</td><td>687</td></tr>
+                        <tr><td>2.65 – 3.04</td><td>0.051</td><td>0.051</td><td>1410</td><td>1280</td><td>1280</td><td>1140</td><td>3.5</td><td>3.0</td><td>244</td><td>732</td></tr>
+                        <tr><td>3.05 – 3.55</td><td>0.076</td><td>0.051</td><td>1410</td><td>1280</td><td>1240</td><td>1100</td><td>4.0</td><td>3.0</td><td>259</td><td>777</td></tr>
+                        <tr><td>3.56 – 4.57</td><td>0.102</td><td>0.076</td><td>1380</td><td>1240</td><td>1170</td><td>1070</td><td>4.0</td><td>4.0</td><td>274</td><td>822</td></tr>
+                        <tr><td>4.58 – 4.82</td><td>0.102</td><td>0.076</td><td>1380</td><td>1240</td><td>1170</td><td>1070</td><td>4.0</td><td>4.0</td><td>305</td><td>915</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-note">* Стандартная спецификация для оцинкованной (гальванизированной) стальной проволоки для армирования кабелей.</div>
+        </div>
+
+        <!-- 4. Высокоуглеродистый оцинкованный стальной канат (трос) -->
+        <div class="product-card">
+            <h3><i class="fas fa-circle"></i> Высокоуглеродистый оцинкованный стальной канат (трос) — Канат «Гальфан»</h3>
+            <div class="specs">
+                <strong>Диаметр каната:</strong> 3.6 – 25.40 мм &nbsp;|&nbsp; <strong>Конструкция:</strong> 1x3, 1x7, 1x19 &nbsp;|&nbsp; <strong>Предел прочности при растяжении:</strong> 700 – 1960 МПа<br/>
+                <strong>Масса цинкового покрытия:</strong> 210 – 900 г/м² &nbsp;|&nbsp; <strong>Тип покрытия:</strong> Цинк (Zinc) / Цинк-5% Алюминий (Zn-5% Al) / Цинк-10% Алюминий (Zn-10% Al)<br/>
+                <strong>Упаковка:</strong> Барабан, Бухта, Z2, Z3 &nbsp;|&nbsp; <strong>Соответствие стандартам:</strong> ASTM A 475, BS EN 183, ASTM A 363, ASTM A 958, JIS G3537, AS 1222.1, AS2841, ASTM A-640, ASTM A 855, ASTM A 925
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Номин. диаметр троса, дюйм (мм)</th>
+                            <th>Кол-во проволок в тросе</th>
+                            <th>Номин. диаметр проволок с покрытием в тросе (мм)</th>
+                            <th>Стандарт (Util.)</th>
+                            <th>Обычный (Comm.)</th>
+                            <th>Мартеновская (S-M)</th>
+                            <th>Высокой прочн. (HS)</th>
+                            <th>Сверхвысокой прочн. (EHS)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1/8 (3.18)</td><td>7</td><td>1.04</td><td>—</td><td>2.402</td><td>4.048</td><td>5.916</td><td>8.140</td></tr>
+                        <tr><td>5/32 (3.97)</td><td>7</td><td>1.32</td><td>—</td><td>3.870</td><td>6.539</td><td>9.519</td><td>13.078</td></tr>
+                        <tr><td>3/16 (4.76)</td><td>7</td><td>1.57</td><td>—</td><td>5.115</td><td>8.452</td><td>12.677</td><td>17.748</td></tr>
+                        <tr><td>3/16 (4.76)</td><td>7</td><td>1.65</td><td>10.676¹</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                        <tr><td>7/32 (5.56)</td><td>3</td><td>2.64</td><td>—</td><td>6.228</td><td>10.409</td><td>15.569</td><td>21.796</td></tr>
+                        <tr><td>7/32 (5.56)</td><td>7</td><td>1.83</td><td>—</td><td>6.850</td><td>11.387</td><td>17.126</td><td>24.020</td></tr>
+                        <tr><td>1/4 (6.35)</td><td>3</td><td>3.05</td><td>14.012²</td><td>8.274</td><td>13.523</td><td>21.040</td><td>29.981</td></tr>
+                        <tr><td>1/4 (6.35)</td><td>3</td><td>3.05</td><td>20.017³</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                        <tr><td>1/4 (6.35)</td><td>7</td><td>2.03</td><td>—</td><td>8.452</td><td>14.012</td><td>21.129</td><td>29.581</td></tr>
+                        <tr><td>9/32 (7.14)</td><td>3</td><td>3.30</td><td>—</td><td>9.252</td><td>15.035</td><td>23.398</td><td>33.362</td></tr>
+                        <tr><td>9/32 (7.14)</td><td>7</td><td>2.36</td><td>20.462¹</td><td>11.432</td><td>18.905</td><td>28.469</td><td>39.812</td></tr>
+                        <tr><td>5/16 (7.94)</td><td>3</td><td>3.68</td><td>28.913³</td><td>11.076</td><td>18.193</td><td>28.246</td><td>40.479</td></tr>
+                        <tr><td>5/16 (7.94)</td><td>7</td><td>2.64</td><td>—</td><td>14.234</td><td>23.798</td><td>35.586</td><td>49.820</td></tr>
+                        <tr><td>5/16 (7.94)</td><td>7</td><td>2.77</td><td>26.689¹</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                        <tr><td>3/8 (9.52)</td><td>3</td><td>4.19</td><td>37.810³</td><td>14.813</td><td>24.732</td><td>37.187</td><td>52.489</td></tr>
+                        <tr><td>3/8 (9.52)</td><td>7</td><td>3.05</td><td>51.155⁴</td><td>18.905</td><td>30.915</td><td>48.040</td><td>68.503</td></tr>
+                        <tr><td>7/16 (11.11)</td><td>7</td><td>3.68</td><td>80.068⁴</td><td>25.355</td><td>41.591</td><td>64.499</td><td>92.523</td></tr>
+                        <tr><td>1/2 (12.70)</td><td>7</td><td>4.19</td><td>111.206⁴</td><td>32.917</td><td>53.823</td><td>83.627</td><td>119.657</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-note">¹ Сталь высокого сопротивления (H.S.) &nbsp; ² Сталь среднего сопротивления (M.S.) &nbsp; ³ Сталь повышенной прочности (S.M.) &nbsp; ⁴ Сталь сверхвысокой прочности (E.H.S.)</div>
+        </div>
+
+        <!-- 5. Низкоуглеродистая оцинкованная стальная проволока -->
+        <div class="product-card">
+            <h3><i class="fas fa-circle"></i> Низкоуглеродистая оцинкованная стальная проволока для бронирования кабелей</h3>
+            <div class="specs">
+                <strong>Диаметр проволоки:</strong> 0.2 – 8.0 мм &nbsp;|&nbsp; <strong>Предел прочности:</strong> 290 – 800 МПа &nbsp;|&nbsp; <strong>Цинковое покрытие:</strong> 12 – 600 г/м²<br/>
+                <strong>Тип покрытия:</strong> Zinc / Zn-5% Al / Zn-10% Al (горячее цинкование или электролитическое цинкование)<br/>
+                <strong>Упаковка:</strong> Катушка, Бухта &nbsp;|&nbsp; <strong>Соответствие стандартам:</strong> BS EN 10257-1, EN 10244-2<br/>
+                <strong>Применение:</strong> для сеток, ограждений, сетчатой продукции, габионов, художественных изделий, обвязки ограждений.<br/>
+                <strong>Покрытие:</strong> Zinc / Zn-5% Al / Zn-10% Al / PVC / PE &nbsp;|&nbsp; <strong>Соответствие стандартам:</strong> ASTM A641, JIS G3547 и др.
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Диаметр</th>
+                            <th>Допуск</th>
+                            <th>Предел прочности (Н/мм²)</th>
+                            <th>Мин. число витков</th>
+                            <th>Макс. сопротивление</th>
+                            <th>Цинковое покрытие</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0.30 мм</td><td>±0.025 мм</td><td>320-500</td><td>45</td><td>1952.30 Ом/км</td><td>45 г/м²</td></tr>
+                        <tr><td>0.45 мм</td><td>±0.025 мм</td><td>320-500</td><td>45</td><td>867.69 Ом/км</td><td>85 г/м²</td></tr>
+                        <tr><td>0.71 мм</td><td>±0.030 мм</td><td>340-500</td><td>42</td><td>348.56 Ом/км</td><td>130 г/м²</td></tr>
+                        <tr><td>0.9 мм</td><td>±0.035 мм</td><td>340-500</td><td>33</td><td>216.92 Ом/км</td><td>155 г/м²</td></tr>
+                        <tr><td>1.25 мм</td><td>±0.04 мм</td><td>340-500</td><td>24</td><td>112.45 Ом/км</td><td>180 г/м²</td></tr>
+                        <tr><td>1.60 мм</td><td>±0.045 мм</td><td>340-500</td><td>37</td><td>68.64 Ом/км</td><td>195 г/м²</td></tr>
+                        <tr><td>2.00 мм</td><td>±0.05 мм</td><td>340-500</td><td>30</td><td>43.93 Ом/км</td><td>215 г/м²</td></tr>
+                        <tr><td>2.5 мм</td><td>±0.06 мм</td><td>340-500</td><td>24</td><td>28.11 Ом/км</td><td>245 г/м²</td></tr>
+                        <tr><td>3.15 мм</td><td>±0.07 мм</td><td>340-500</td><td>19</td><td>17.71 Ом/км</td><td>255 г/м²</td></tr>
+                        <tr><td>4.00 мм</td><td>±0.07 мм</td><td>340-500</td><td>15</td><td>10.98 Ом/км</td><td>275 г/м²</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 6. Алюминиевая плакированная стальная проволока и трос (ACS) -->
+        <div class="product-card">
+            <h3><i class="fas fa-circle"></i> Алюминиевая плакированная стальная проволока и трос (ACS)</h3>
+            <div class="specs">
+                <strong>Диаметр:</strong> 1.24 – 4.8 мм &nbsp;|&nbsp; <strong>Электропроводность:</strong> 14%, 20.3%, 23%, 27%, 30%, 35%, 40% (IACS*)<br/>
+                <strong>Упаковка:</strong> Барабан &nbsp;|&nbsp; <strong>Соответствие стандартам:</strong> ASTM B502, ASTM B500, ASTM A415, ASTM B416, BS EN 50540, IEC 61232<br/>
+                <strong>Применение:</strong> OPGW (оптико-грозозащитный трос), провода ACSR/AS и другие виды проводников, коррозионно-стойкие ограждения с функцией растяжения.
+            </div>
+        </div>
+
+        <!-- 7. Стальная проволока/трос с медным покрытием -->
+        <div class="product-card">
+            <h3><i class="fas fa-circle"></i> Стальная проволока / трос с медным покрытием</h3>
+            <div class="specs">
+                <strong>Диаметр проволоки/троса:</strong> 0.08 – 20 мм &nbsp;|&nbsp; <strong>Электропроводность:</strong> 15–60% (IACS*)<br/>
+                <strong>Упаковка:</strong> Барабан &nbsp;|&nbsp; <strong>Соответствие стандартам:</strong> ASTM B227, ASTM B228, ASTM B869, ASTM B452<br/>
+                <strong>Применение:</strong> Заземляющие провода для электроэнергетики, внутренний проводник абонентских кабелей кабельного телевидения, контактный провод для железных дорог, экранирующие провода для силовых кабелей, контактный провод для линий передачи электроэнергии и телефонных цепей, проводник для различных электронных компонентов.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
+    <div class="container">
+        <h2 class="section-title">Часто задаваемые <span>вопросы</span></h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h4><i class="fas fa-map-pin" style="color:#c9a84c; margin-right:10px;"></i>Где произведена канатная проволока?</h4>
+                <p>Канатная проволока произведена на заводе, который зарекомендовал себя как добросовестный производитель и поставщик. Расположен завод в КНР.</p>
+            </div>
+            <div class="faq-item">
+                <h4><i class="fas fa-certificate" style="color:#c9a84c; margin-right:10px;"></i>Сертифицирован ли товар?</h4>
+                <p>Да, вся поставляемая продукция имеет сертификат качества!</p>
+            </div>
+            <div class="faq-item">
+                <h4><i class="fas fa-flask" style="color:#c9a84c; margin-right:10px;"></i>Можно ли получить образцы?</h4>
+                <p>Да. Образцы вышлем почтой, либо доставит наш представитель.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section class="contacts" id="contacts">
+    <div class="container">
+        <h2 class="section-title">Наши <span>контакты</span></h2>
+        <p class="section-sub">Свяжитесь с нами удобным для вас способом</p>
+        <div class="contacts-grid">
+            <div class="contact-item">
+                <div class="icon"><i class="fas fa-envelope"></i></div>
+                <h4>E-mail</h4>
+                <p><a href="mailto:sales@wire-extra.ru">sales@wire-extra.ru</a></p>
+            </div>
+            <div class="contact-item">
+                <div class="icon"><i class="fas fa-phone-alt"></i></div>
+                <h4>Телефон</h4>
+                <p><a href="tel:+79107166591">+7 (910) 716-65-91</a></p>
+            </div>
+            <div class="contact-item">
+                <div class="icon"><i class="fas fa-clock"></i></div>
+                <h4>Время работы</h4>
+                <p>с 8:00 до 17:00</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FORM ===== -->
+<section class="form-section" id="form">
+    <div class="container">
+        <div class="form-wrapper">
+            <h3>Оставить заявку</h3>
+            <p>Заполните форму, и мы свяжемся с вами в ближайшее время</p>
+            <form id="contact-form" action="#" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Ваше имя *</label>
+                        <input type="text" id="name" name="name" placeholder="Иван Иванов" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="ivan@example.com" />
+                </div>
+                <div class="form-group">
+                    <label for="product">Интересующая продукция</label>
+                    <select id="product" name="product">
+                        <option value="">Выберите из списка</option>
+                        <option value="Оцинкованная / Фосфатированная / Латунированная стальная проволока">Оцинкованная / Фосфатированная / Латунированная стальная проволока</option>
+                        <option value="Оцинкованный стальной трос">Оцинкованный стальной трос</option>
+                        <option value="Высокоуглеродистая оцинкованная стальная проволока (Гальфан)">Высокоуглеродистая оцинкованная стальная проволока (Гальфан)</option>
+                        <option value="Высокоуглеродистый оцинкованный стальной канат (Гальфан)">Высокоуглеродистый оцинкованный стальной канат (Гальфан)</option>
+                        <option value="Низкоуглеродистая оцинкованная стальная проволока">Низкоуглеродистая оцинкованная стальная проволока</option>
+                        <option value="Алюминиевая плакированная стальная проволока (ACS)">Алюминиевая плакированная стальная проволока (ACS)</option>
+                        <option value="Стальная проволока/трос с медным покрытием">Стальная проволока/трос с медным покрытием</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" name="message" placeholder="Опишите ваши потребности, желаемый объём, сроки..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta" id="cta">
+    <div class="container">
+        <h2>Готовы обсудить ваш проект?</h2>
+        <p>Оставьте заявку — мы свяжемся с вами в ближайшее время и предложим индивидуальные условия поставки.</p>
+        <a href="#form" class="btn-primary">Получить коммерческое предложение</a>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div>&copy; 2026 Wire Extra. Все права защищены.</div>
+        <div class="socials">
+            <a href="mailto:sales@wire-extra.ru" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="tel:+79107166591" aria-label="Phone"><i class="fas fa-phone-alt"></i></a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
